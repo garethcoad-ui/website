@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gareth Coad site mockup</title>
+<meta name="claude:search" content="A homepage mockup for a mechanical engineer's portfolio website. Visitors browse a row of line-drawn project thumbnails, read an experience list, see a woodworking commissions section and find contact details. Minimal black design with small lowercase navigation, like a film portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;800&display=swap">
+<style>
+/* VOICE quiet, confident portfolio; the work speaks, text stays small
+   IDEA an engineer's drawing set laid out on a black light table
+   PICTURE a row of one-ink line drawings, one per project, floating on black
+   COLOUR black ground, white ink, dimmed white labels, warm oak accent only in the woodshop
+   TYPE Inter Tight throughout: 12px lowercase nav, large light wordmark
+   LAYOUT nav pinned to corners; thumbnails across the middle; project details bottom left, ticks bottom right; phone stacks */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:rgba(255,255,255,.5);--faint:rgba(255,255,255,.14);--tile:#0c0c0c;--oak:#c8955a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(48px,7vw,110px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(4vw,16px);font-size:13px;background:linear-gradient(#000 60%,transparent)}
+nav a{text-decoration:none}
+nav .me b{font-weight:800;letter-spacing:-.02em}
+nav .me span{color:var(--dim);margin-left:4px}
+nav .links{display:flex;gap:clamp(16px,6vw,96px);flex-wrap:wrap}
+nav .links a:hover,nav .links a:focus-visible{color:var(--dim)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.hero{position:relative;min-height:min(100svh,900px);display:grid;grid-template-rows:1fr auto 1fr;padding:64px max(4vw,16px) 24px}
+.word{align-self:end;text-align:center;font-weight:300;font-size:clamp(34px,7vw,88px);line-height:1.05;letter-spacing:-.02em;text-transform:uppercase;color:rgba(255,255,255,.88);margin:0 0 clamp(28px,5vh,56px)}
+.word span{color:var(--dim)}
+.row{display:flex;gap:clamp(14px,3vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;justify-content:safe center;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.thumb{flex:0 0 clamp(150px,17vw,220px);scroll-snap-align:center;background:var(--tile);border:0;padding:0;cursor:pointer;opacity:.55;transition:opacity .3s,transform .3s;color:var(--ink)}
+.thumb.on,.thumb:hover{opacity:1;transform:translateY(-4px)}
+.thumb svg{display:block;width:100%;aspect-ratio:10/7}
+.foot{align-self:end;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;font-size:13px}
+dl.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}
+dl.meta dt{color:var(--dim)}
+dl.meta dd{margin:0}
+.ticks{display:flex;gap:6px;align-items:flex-end;height:30px}
+.ticks i{width:1px;height:18px;background:var(--dim)}
+.ticks i.on{height:30px;background:var(--ink)}
+.sample{font-size:13px;color:var(--dim);margin:0 0 32px}
+h2{font-weight:400;font-size:13px;margin:0 0 28px;color:var(--dim)}
+h3{font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.intro p.big{font-size:clamp(22px,2.6vw,34px);line-height:1.25;letter-spacing:-.015em;font-weight:300;margin:0;text-wrap:balance}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.skills li{border:1px solid var(--faint);padding:6px 12px;font-size:14px}
+.xp{border-top:1px solid var(--faint)}
+.xp>div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--faint)}
+.xp .yr{color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.xp .role{font-weight:600}
+.xp p{margin:0;color:rgba(255,255,255,.75)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--ink);color:#000}
+.cvbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px}
+.cvbar small{color:var(--dim);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.card .art{background:var(--tile);margin-bottom:16px}
+.card .art svg{display:block;width:100%;aspect-ratio:16/9}
+.card dl.meta{font-size:13px;margin-bottom:10px}
+.card p{margin:0;color:rgba(255,255,255,.75);max-width:60ch}
+.shop{background:#120d08;border-top:1px solid #2a1e12}
+.shop h2{color:var(--oak)}
+.shopgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.shopart{background:#0a0704}
+.shopart svg{display:block;width:100%;aspect-ratio:4/3}
+.shop ul{padding-left:18px;margin:16px 0 24px;color:rgba(255,255,255,.8)}
+.shop .btn{border-color:var(--oak);color:var(--oak)}
+.shop .btn:hover{background:var(--oak);color:#120d08}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.contact .addr{font-size:clamp(22px,3vw,36px);font-weight:300;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere;margin:0 0 12px}
+.contact p{color:rgba(255,255,255,.75);margin:0 0 8px}
+form{display:grid;gap:14px}
+label{font-size:13px;color:var(--dim);display:grid;gap:6px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:#0c0c0c;border:1px solid var(--faint);padding:10px 12px;min-height:44px;border-radius:0}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
+#sent{font-size:14px;color:var(--dim);min-height:1.5em;margin:0}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim);padding:24px max(4vw,16px);border-top:1px solid var(--faint)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){.intro,.shopgrid,.contact{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.xp>div{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:600px){.hero{min-height:auto;grid-template-rows:auto auto auto;gap:28px;padding-top:96px}.row{justify-content:flex-start}.thumb{flex-basis:62vw}nav .links{gap:18px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="me" href="#top"><b>gareth coad</b><span>engineer</span></a>
+  <div class="links"><a href="#work">work</a><a href="#experience">experience</a><a href="#woodshop">woodshop</a><a href="#contact">contact</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <h1 class="word">Gareth Coad <span>ME</span></h1>
+  <div class="row" id="row" aria-label="Selected projects"></div>
+  <div class="foot">
+    <dl class="meta" id="meta" aria-live="polite"></dl>
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="sample">Mockup: text below is placeholder until we add your CV and LinkedIn details.</p>
+    <div class="intro">
+      <p class="big">Mechanical engineer working on battery propulsion, robotics, sheet metal design and sensors for autonomous underwater vehicles.</p>
+      <div>
+        <h2>Focus areas</h2>
+        <ul class="skills">
+          <li>Battery propulsion systems</li><li>Robotics</li><li>Sheet metal design</li><li>Underwater vehicle sensors</li><li>CAD and DFM</li><li>Prototyping and test</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="xp">
+      <div><span class="yr">2022 – now</span><span class="role">Mechanical Engineer<br><span style="color:var(--dim);font-weight:400">Company name</span></span><p>Battery propulsion: pack structure, thermal management and integration with the drive system.</p></div>
+      <div><span class="yr">2019 – 2022</span><span class="role">Mechanical Engineer<br><span style="color:var(--dim);font-weight:400">Company name</span></span><p>Sensor housings and mounts for autonomous underwater vehicles, from concept through sea trials.</p></div>
+      <div><span class="yr">2017 – 2019</span><span class="role">Design Engineer<br><span style="color:var(--dim);font-weight:400">Company name</span></span><p>Robotic end effectors and sheet metal enclosures designed for manufacture.</p></div>
+      <div><span class="yr">2013 – 2017</span><span class="role">Degree, Mechanical Engineering<br><span style="color:var(--dim);font-weight:400">University name</span></span><p>Coursework and senior project.</p></div>
+    </div>
+    <div class="cvbar">
+      <button class="btn" type="button" id="cv">Download CV (PDF) <span aria-hidden="true">↓</span></button>
+      <small id="cvnote">On the live site this button downloads your CV.</small>
+    </div>
+  </div>
+</section>
+
+<section class="band shop" id="woodshop">
+  <div class="wrap shopgrid">
+    <div class="shopart" id="shopart"></div>
+    <div>
+      <h2>Woodshop</h2>
+      <h3>Furniture and small pieces, made to order</h3>
+      <p style="color:rgba(255,255,255,.8);margin:0">The same care for tolerances, applied to hardwood. A place to show finished pieces and take commissions.</p>
+      <ul>
+        <li>Gallery of finished pieces</li>
+        <li>What I make, and typical lead times</li>
+        <li>Commission enquiries</li>
+      </ul>
+      <a class="btn" href="#contact" data-topic="Woodworking commission">Ask about a commission</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Contact</h2>
+      <p class="addr">hello@yourdomain.com</p>
+      <p>Open to engineering roles and woodworking commissions.</p>
+      <p>Phone number available on request and on my CV.</p>
+    </div>
+    <form id="form" novalidate>
+      <label for="f-name">Name<input id="f-name" autocomplete="name"></label>
+      <label for="f-email">Email<input id="f-email" type="email" autocomplete="email"></label>
+      <label for="f-topic">About<select id="f-topic"><option>Engineering role</option><option>Woodworking commission</option><option>Something else</option></select></label>
+      <label for="f-msg">Message<textarea id="f-msg" rows="4"></textarea></label>
+      <div><button class="btn" type="submit">Send message</button></div>
+      <p id="sent" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer><span>© 2026 Gareth Coad</span><span>Mockup</span></footer>
+
+<script>
+{
+const S='fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"';
+const art={
+battery:`<svg viewBox="0 0 200 140" ${S}><rect x="34" y="30" width="132" height="80" rx="4"/><rect x="40" y="36" width="120" height="68" rx="2" opacity=".4"/>${Array.from({length:24},(_,i)=>{const x=52+(i%8)*14,y=48+Math.floor(i/8)*22;return `<circle cx="${x}" cy="${y}" r="5.5"/><circle cx="${x}" cy="${y}" r="1.5" opacity=".6"/>`}).join('')}<path d="M46 42h108M46 98h108" opacity=".55"/><path d="M166 56h10v28h-10" /><path d="M176 64h6M176 76h6"/></svg>`,
+robot:`<svg viewBox="0 0 200 140" ${S}><path d="M40 122h70"/><path d="M52 122v-10h46v10"/><rect x="64" y="96" width="22" height="16"/><circle cx="75" cy="92" r="7"/><path d="M71 87l30-44M79 89l30-44"/><circle cx="105" cy="42" r="7"/><path d="M110 37l40 18M108 47l38 17"/><circle cx="150" cy="62" r="5"/><path d="M152 67l6 14M148 68l-2 15"/><path d="M158 81l4 6M146 83l-4 5" /><path d="M75 92v0M105 42v0" stroke-width="3"/></svg>`,
+sheet:`<svg viewBox="0 0 200 140" ${S}><path d="M62 22h76v24h22v48h-22v24H62V94H40V46h22z"/><path d="M62 46h76M62 94h76M62 46v48M138 46v48" stroke-dasharray="4 4" opacity=".7"/><circle cx="80" cy="34" r="3"/><circle cx="120" cy="34" r="3"/><circle cx="80" cy="106" r="3"/><circle cx="120" cy="106" r="3"/><circle cx="50" cy="70" r="3"/><circle cx="150" cy="70" r="3"/><rect x="88" y="60" width="24" height="20" rx="2"/><path d="M14 70h16M170 70h16" opacity=".4"/></svg>`,
+auv:`<svg viewBox="0 0 200 140" ${S}><path d="M30 70c0-10 10-16 24-16h86c14 0 28 7 34 16-6 9-20 16-34 16H54c-14 0-24-6-24-16z"/><path d="M30 70h-8M22 60v20M30 62l-10-8M30 78l-10 8"/><path d="M118 54v32" opacity=".5"/><path d="M70 54v32" opacity=".5"/><rect x="128" y="86" width="16" height="7" rx="2"/><path d="M136 93v4"/><path d="M122 104q14 8 28 0M116 112q20 12 40 0M110 120q26 15 52 0" opacity=".6"/></svg>`,
+wood:`<svg viewBox="0 0 200 140" ${S}><path d="M30 30h70v28l-8 0 6 16h-16l6-16h-12l6 16h-16l6-16h-12l6 16H30z"/><path d="M30 92h70v18H30z"/><path d="M38 74l-6 18M58 74l-6 18" opacity="0"/><path d="M34 40c20 3 40-3 62 2M34 48c22 2 40-2 60 1" opacity=".45"/><path d="M110 50h56v60h-56z"/><path d="M110 62h56M110 98h56" opacity=".5"/><path d="M118 110v14M158 110v14"/><path d="M116 76c14 4 28-4 44 1M116 86c16 2 28-3 44 0" opacity=".45"/></svg>`
+};
+const projects=[
+{k:'battery',t:'Battery pack structure',f:'Battery propulsion',r:'Mechanical lead',y:'2024',d:'Pack enclosure, cell retention and cooling layout for an electric drive system.'},
+{k:'robot',t:'Robotic arm end effector',f:'Robotics',r:'Design engineer',y:'2018',d:'Lightweight gripper and wrist assembly, designed for quick changeover.'},
+{k:'sheet',t:'Enclosure flat pattern',f:'Sheet metal design',r:'Design engineer',y:'2019',d:'Bent sheet metal enclosure designed for low-cost fabrication and easy assembly.'},
+{k:'auv',t:'Sonar sensor housing',f:'Underwater vehicles',r:'Mechanical engineer',y:'2021',d:'Pressure-rated sensor mount and fairing for an autonomous underwater vehicle.'},
+{k:'wood',t:'Dovetailed side table',f:'Woodshop',r:'Maker',y:'2025',d:'Solid hardwood table with hand-cut dovetails.'}
+];
+const row=document.getElementById('row'),meta=document.getElementById('meta'),ticks=document.getElementById('ticks');
+row.innerHTML=projects.map((p,i)=>`<button class="thumb" type="button" data-i="${i}" aria-label="${p.t}">${art[p.k]}</button>`).join('');
+ticks.innerHTML=projects.map(()=>'<i></i>').join('');
+const show=i=>{const p=projects[i];
+  meta.innerHTML=`<dt>Project</dt><dd>${p.t}</dd><dt>Field</dt><dd>${p.f}</dd><dt>Role</dt><dd>${p.r}</dd><dt>Year</dt><dd>${p.y}</dd>`;
+  row.querySelectorAll('.thumb').forEach((b,j)=>b.classList.toggle('on',j===i));
+  ticks.querySelectorAll('i').forEach((t,j)=>t.classList.toggle('on',j===i));};
+row.addEventListener('mouseover',e=>{const b=e.target.closest('.thumb');if(b)show(+b.dataset.i)});
+row.addEventListener('focusin',e=>{const b=e.target.closest('.thumb');if(b)show(+b.dataset.i)});
+row.addEventListener('click',e=>{const b=e.target.closest('.thumb');if(!b)return;const i=+b.dataset.i;
+  document.getElementById(projects[i].k==='wood'?'woodshop':'card-'+projects[i].k).scrollIntoView({behavior:'smooth',block:'start'})});
+row.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...row.querySelectorAll('.thumb')];let i=bs.indexOf(document.activeElement);if(i<0)return;i=Math.max(0,Math.min(bs.length-1,i+(e.key==='ArrowRight'?1:-1)));bs[i].focus();bs[i].scrollIntoView({inline:'center',block:'nearest'});e.preventDefault()});
+show(0);
+document.getElementById('cards').innerHTML=projects.filter(p=>p.k!=='wood').map(p=>`<article class="card" id="card-${p.k}"><div class="art">${art[p.k].replace('viewBox="0 0 200 140"','viewBox="-20 0 240 135"')}</div><h3>${p.t}</h3><dl class="meta"><dt>Field</dt><dd>${p.f}</dd><dt>Year</dt><dd>${p.y}</dd></dl><p>${p.d}</p></article>`).join('');
+document.getElementById('shopart').innerHTML=art.wood.replace('stroke="currentColor"','stroke="#c8955a"').replace('viewBox="0 0 200 140"','viewBox="10 10 180 135"');
+document.getElementById('cv').addEventListener('click',()=>{document.getElementById('cvnote').textContent='Mockup only: the CV file will be added once you send it.'});
+document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('f-topic').value=a.dataset.topic}));
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').textContent='Mockup only: this form is not connected yet, so nothing was sent.'});
+}
+</script>
+</body>
+</html>
