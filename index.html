@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gareth Coad site mockup</title>
-<meta name="claude:search" content="A homepage mockup for a mechanical engineer's portfolio website. Visitors browse a row of line-drawn project thumbnails, read an experience list, see a woodworking commissions section and find contact details. Minimal black design with small lowercase navigation, like a film portfolio site.">
+<title>Gareth Coad, Mechanical Engineer</title>
+<meta name="description" content="Gareth Coad is a Seattle mechanical engineer with 10+ years taking robotic, electromechanical and marine products from concept to production.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;800&display=swap">
 <style>
@@ -49,6 +49,7 @@ h2{font-weight:400;font-size:13px;margin:0 0 28px;color:var(--dim)}
 h3{font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
 .intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
 .intro p.big{font-size:clamp(22px,2.6vw,34px);line-height:1.25;letter-spacing:-.015em;font-weight:300;margin:0;text-wrap:balance}
+.lede{margin:24px 0 0;color:rgba(255,255,255,.75);max-width:60ch}
 .skills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .skills li{border:1px solid var(--faint);padding:6px 12px;font-size:14px}
 .xp{border-top:1px solid var(--faint)}
@@ -58,6 +59,9 @@ h3{font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.1;letter-spaci
 .xp p{margin:0;color:rgba(255,255,255,.75)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--ink);color:#000}
+h2.sub{margin-top:56px}
+.also{margin:0;padding-left:18px;color:rgba(255,255,255,.75)}
+.also li{margin-bottom:6px}
 .cvbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px}
 .cvbar small{color:var(--dim);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
@@ -104,13 +108,15 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
 
 <section class="band">
   <div class="wrap">
-    <p class="sample">Mockup: text below is placeholder until we add your CV and LinkedIn details.</p>
     <div class="intro">
-      <p class="big">Mechanical engineer working on battery propulsion, robotics, sheet metal design and sensors for autonomous underwater vehicles.</p>
       <div>
-        <h2>Focus areas</h2>
+        <p class="big">Mechanical engineer with 10+ years taking robotic, electromechanical and marine products from concept to production.</p>
+        <p class="lede">Most recently I designed die-cast and cable systems for a cartesian robot at Amazon Robotics, and before that led integration of battery cooling and controls on an all-electric boat at Pure Watercraft. MS in Mechanical Engineering (mechatronics) from the University of Washington.</p>
+      </div>
+      <div>
+        <h2>Core skills</h2>
         <ul class="skills">
-          <li>Battery propulsion systems</li><li>Robotics</li><li>Sheet metal design</li><li>Underwater vehicle sensors</li><li>CAD and DFM</li><li>Prototyping and test</li>
+          <li>Mechanical design</li><li>DFM and DFA</li><li>GD&amp;T and tolerance stacks</li><li>Cable and harness design</li><li>Electromechanical integration</li><li>Pressure vessels and enclosures</li><li>FEA and thermal analysis</li><li>Root cause analysis</li><li>Prototype build and test</li><li>Die casting and injection molding</li><li>SolidWorks and PDM</li><li>Python, C/C++, MATLAB</li>
         </ul>
       </div>
     </div>
@@ -128,14 +134,28 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
   <div class="wrap">
     <h2>Experience</h2>
     <div class="xp">
-      <div><span class="yr">2022 – now</span><span class="role">Mechanical Engineer<br><span style="color:var(--dim);font-weight:400">Company name</span></span><p>Battery propulsion: pack structure, thermal management and integration with the drive system.</p></div>
-      <div><span class="yr">2019 – 2022</span><span class="role">Mechanical Engineer<br><span style="color:var(--dim);font-weight:400">Company name</span></span><p>Sensor housings and mounts for autonomous underwater vehicles, from concept through sea trials.</p></div>
-      <div><span class="yr">2017 – 2019</span><span class="role">Design Engineer<br><span style="color:var(--dim);font-weight:400">Company name</span></span><p>Robotic end effectors and sheet metal enclosures designed for manufacture.</p></div>
-      <div><span class="yr">2013 – 2017</span><span class="role">Degree, Mechanical Engineering<br><span style="color:var(--dim);font-weight:400">University name</span></span><p>Coursework and senior project.</p></div>
+      <div><span class="yr">2024 – 2026</span><span class="role">Mechanical Engineer (L5)<br><span style="color:var(--dim);font-weight:400">Amazon Robotics, Seattle</span></span><p>Transfer Cartesian Cell robot. Led cost reduction redesigns of high pressure die cast parts, designed cables and harnesses routed through the robot's moving axes, and ran root cause analysis with prototype builds to verify fixes.</p></div>
+      <div><span class="yr">2022 – 2024</span><span class="role">Mechanical Engineer III<br><span style="color:var(--dim);font-weight:400">Pure Watercraft, Seattle</span></span><p>Pure Pontoon, an all-electric catamaran taken from development to production. Owned integration of battery cooling, control modules and user features through four prototypes; FEA, tolerance stacks and GD&amp;T drawings for high-volume parts.</p></div>
+      <div><span class="yr">2017 – 2022</span><span class="role">Lead Mechanical Systems Engineer<br><span style="color:var(--dim);font-weight:400">Numurus, Seattle</span></span><p>Smart sensor systems for autonomous marine vehicles. Led mechanical design of the 3DX and OOT products: pressure vessels, PCB enclosures and thermal analysis. Built a Python point cloud UI for sensor testing and wrote the company's engineering standards.</p></div>
+      <div><span class="yr">2017 – 2019</span><span class="role">Mechanical Design Engineer<br><span style="color:var(--dim);font-weight:400">Electric Mirror, Everett</span></span><p>High-end backlit mirrors for hospitality clients. Optimized assemblies to cut cost for mass production and was lead designer on luxury custom designs and overseas product lines.</p></div>
+      <div><span class="yr">2016 – 2017</span><span class="role">Robotics Teacher<br><span style="color:var(--dim);font-weight:400">Nathan Hale High School, Seattle</span></span><p>Taught design process, engineering, physics and coding to 20 students, and ran funding and logistics for the robotics program.</p></div>
+      <div><span class="yr">2015 – 2016</span><span class="role">Mechanical Engineering Design Fellow<br><span style="color:var(--dim);font-weight:400">Burn Manufacturing, Vashon</span></span><p>Biomass cookstoves for sub-Saharan Africa, with an emphasis on human factors. Hands-on with stamping, TIG and MIG welding, CNC tooling, 3D printing and injection molding.</p></div>
     </div>
+    <h2 class="sub">Education</h2>
+    <div class="xp">
+      <div><span class="yr">2020 – 2022</span><span class="role">MS, Mechanical Engineering<br><span style="color:var(--dim);font-weight:400">University of Washington</span></span><p>GPA 3.92. Mechatronics research in collaborative autonomous vehicle navigation and object detection.</p></div>
+      <div><span class="yr">2012 – 2015</span><span class="role">BEng, Mechanical Engineering<br><span style="color:var(--dim);font-weight:400">London South Bank University</span></span><p>First Class Honours. Thesis on the design and manufacture of a supercharger for a spark-ignition engine. Founded and managed the LSBU Racing Formula Student team.</p></div>
+    </div>
+    <h2 class="sub">Also</h2>
+    <ul class="also">
+      <li>Engineer in Training (EIT)</li>
+      <li>Dual US and UK citizen, with professional experience in both countries</li>
+      <li>Co-winner, Most Viable and Unique Entrepreneurial Idea, Nathu Puri Institute, 2015</li>
+      <li>Volunteer AIARE avalanche instructor; skier, mountaineer, climber and surfer</li>
+    </ul>
     <div class="cvbar">
-      <button class="btn" type="button" id="cv">Download CV (PDF) <span aria-hidden="true">↓</span></button>
-      <small id="cvnote">On the live site this button downloads your CV.</small>
+      <a class="btn" href="https://www.linkedin.com/in/garethcoad" target="_blank" rel="noopener">LinkedIn profile <span aria-hidden="true">↗</span></a>
+      <small>Full CV available on request.</small>
     </div>
   </div>
 </section>
@@ -161,9 +181,9 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
   <div class="wrap contact">
     <div>
       <h2>Contact</h2>
-      <p class="addr">hello@yourdomain.com</p>
-      <p>Open to engineering roles and woodworking commissions.</p>
-      <p>Phone number available on request and on my CV.</p>
+      <p class="addr"><a href="mailto:garethcoad@gmail.com">garethcoad@gmail.com</a></p>
+      <p>Seattle, WA. Open to engineering roles and woodworking commissions.</p>
+      <p><a href="https://www.linkedin.com/in/garethcoad" target="_blank" rel="noopener">linkedin.com/in/garethcoad</a></p>
     </div>
     <form id="form" novalidate>
       <label for="f-name">Name<input id="f-name" autocomplete="name"></label>
@@ -176,7 +196,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
   </div>
 </section>
 
-<footer><span>© 2026 Gareth Coad</span><span>Mockup</span></footer>
+<footer><span>© 2026 Gareth Coad</span><span>Seattle, WA</span></footer>
 
 <script>
 {
@@ -189,10 +209,10 @@ auv:`<svg viewBox="0 0 200 140" ${S}><path d="M30 70c0-10 10-16 24-16h86c14 0 28
 wood:`<svg viewBox="0 0 200 140" ${S}><path d="M30 30h70v28l-8 0 6 16h-16l6-16h-12l6 16h-16l6-16h-12l6 16H30z"/><path d="M30 92h70v18H30z"/><path d="M38 74l-6 18M58 74l-6 18" opacity="0"/><path d="M34 40c20 3 40-3 62 2M34 48c22 2 40-2 60 1" opacity=".45"/><path d="M110 50h56v60h-56z"/><path d="M110 62h56M110 98h56" opacity=".5"/><path d="M118 110v14M158 110v14"/><path d="M116 76c14 4 28-4 44 1M116 86c16 2 28-3 44 0" opacity=".45"/></svg>`
 };
 const projects=[
-{k:'battery',t:'Battery pack structure',f:'Battery propulsion',r:'Mechanical lead',y:'2024',d:'Pack enclosure, cell retention and cooling layout for an electric drive system.'},
-{k:'robot',t:'Robotic arm end effector',f:'Robotics',r:'Design engineer',y:'2018',d:'Lightweight gripper and wrist assembly, designed for quick changeover.'},
-{k:'sheet',t:'Enclosure flat pattern',f:'Sheet metal design',r:'Design engineer',y:'2019',d:'Bent sheet metal enclosure designed for low-cost fabrication and easy assembly.'},
-{k:'auv',t:'Sonar sensor housing',f:'Underwater vehicles',r:'Mechanical engineer',y:'2021',d:'Pressure-rated sensor mount and fairing for an autonomous underwater vehicle.'},
+{k:'robot',t:'Transfer Cartesian Cell',f:'Robotics, Amazon Robotics',r:'Mechanical Engineer',y:'2024 – 2026',d:'Die-cast structure and cable systems for a cartesian robot: cost reduction redesigns of high pressure die cast parts, and harnesses routed through the robot\'s moving axes.'},
+{k:'battery',t:'Pure Pontoon',f:'Electric boats, Pure Watercraft',r:'Mechanical Engineer III',y:'2022 – 2024',d:'An all-electric catamaran for the mass market. Owned integration of the battery cooling system, control modules and user features through four prototypes to production.'},
+{k:'auv',t:'3DX and OOT sensor systems',f:'Marine autonomy, Numurus',r:'Lead Mechanical Systems Engineer',y:'2017 – 2022',d:'Smart sensors for autonomous marine vehicles: pressure vessels and enclosures for PCB stacks, thermal analysis of electronic assemblies, and a Python point cloud test UI.'},
+{k:'sheet',t:'Backlit mirror assemblies',f:'Product design, Electric Mirror',r:'Mechanical Design Engineer',y:'2017 – 2019',d:'High-end custom backlit mirrors for hospitality clients, with assemblies optimized to reduce cost for mass production.'},
 {k:'wood',t:'Dovetailed side table',f:'Woodshop',r:'Maker',y:'2025',d:'Solid hardwood table with hand-cut dovetails.'}
 ];
 const row=document.getElementById('row'),meta=document.getElementById('meta'),ticks=document.getElementById('ticks');
@@ -210,9 +230,12 @@ row.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')
 show(0);
 document.getElementById('cards').innerHTML=projects.filter(p=>p.k!=='wood').map(p=>`<article class="card" id="card-${p.k}"><div class="art">${art[p.k].replace('viewBox="0 0 200 140"','viewBox="-20 0 240 135"')}</div><h3>${p.t}</h3><dl class="meta"><dt>Field</dt><dd>${p.f}</dd><dt>Year</dt><dd>${p.y}</dd></dl><p>${p.d}</p></article>`).join('');
 document.getElementById('shopart').innerHTML=art.wood.replace('stroke="currentColor"','stroke="#c8955a"').replace('viewBox="0 0 200 140"','viewBox="10 10 180 135"');
-document.getElementById('cv').addEventListener('click',()=>{document.getElementById('cvnote').textContent='Mockup only: the CV file will be added once you send it.'});
 document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('f-topic').value=a.dataset.topic}));
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').textContent='Mockup only: this form is not connected yet, so nothing was sent.'});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const body=`${v('f-msg')}\n\n${v('f-name')}${v('f-email')?' <'+v('f-email')+'>':''}`;
+  location.href=`mailto:garethcoad@gmail.com?subject=${encodeURIComponent(v('f-topic')+(v('f-name')?' from '+v('f-name'):''))}&body=${encodeURIComponent(body)}`;
+  document.getElementById('sent').textContent='Your email app should open with the message ready to send.'});
 }
 </script>
 </body>
