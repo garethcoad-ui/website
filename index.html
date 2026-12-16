@@ -24,6 +24,16 @@ img,svg{max-width:100%}
 .wrap{max-width:1240px;margin:0 auto}
 nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(4vw,16px);font-size:13px;background:linear-gradient(#000 60%,transparent)}
 nav a{text-decoration:none}
+nav .left{display:flex;align-items:center;gap:14px}
+.burger{display:grid;gap:4px;align-content:center;width:32px;height:32px;margin:-6px 0 -6px -6px;padding:6px;background:none;border:0;cursor:pointer}
+.burger i{display:block;height:1.5px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.menu{position:absolute;top:100%;left:max(4vw,16px);display:grid;min-width:220px;padding:8px 0;background:#0c0c0c;border:1px solid var(--faint)}
+.menu[hidden]{display:none}
+.menu a{padding:10px 20px;font-size:15px}
+.menu a:hover,.menu a:focus-visible{background:#1a1a1a;outline:none}
 nav .me b{font-weight:800;letter-spacing:-.02em}
 nav .me span{color:var(--dim);margin-left:4px}
 nav .links{display:flex;gap:clamp(16px,6vw,96px);flex-wrap:wrap}
@@ -88,12 +98,18 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim);padding:24px max(4vw,16px);border-top:1px solid var(--faint)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:760px){.intro,.shopgrid,.contact{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.xp>div{grid-template-columns:minmax(0,1fr);gap:4px}}
-@media(max-width:600px){.hero{min-height:auto;grid-template-rows:auto auto auto;gap:28px;padding-top:96px}.row{justify-content:flex-start}.thumb{flex-basis:62vw}nav .links{gap:18px}}
+@media(max-width:600px){.hero{min-height:auto;grid-template-rows:auto auto auto;gap:28px;padding-top:96px}.row{justify-content:flex-start}.thumb{flex-basis:62vw}nav .links{display:none}.hero{padding-top:72px}}
 </style>
 </head>
 <body>
 <nav aria-label="Main">
-  <a class="me" href="#top"><b>gareth coad</b><span>engineer</span></a>
+  <div class="left">
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open site menu"><i></i><i></i><i></i></button>
+    <a class="me" href="#top"><b>gareth coad</b><span>engineer</span></a>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <a href="#top">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#woodshop">Woodshop</a><a href="#backcountry">Backcountry Resume</a><a href="#contact">Contact</a>
+  </div>
   <div class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#woodshop">Woodshop</a><a href="#backcountry">Backcountry</a><a href="#contact">Contact</a></div>
 </nav>
 
@@ -106,7 +122,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
   </div>
 </header>
 
-<section class="band">
+<section class="band" id="about">
   <div class="wrap">
     <div class="intro">
       <div>
@@ -141,7 +157,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
       <div><span class="yr">2016 – 2017</span><span class="role">Robotics Teacher<br><span style="color:var(--dim);font-weight:400">Nathan Hale High School, Seattle</span></span><p>Taught design process, engineering, physics and coding to 20 students, and ran funding and logistics for the robotics program.</p></div>
       <div><span class="yr">2015 – 2016</span><span class="role">Mechanical Engineering Design Fellow<br><span style="color:var(--dim);font-weight:400">Burn Manufacturing, Vashon</span></span><p>Biomass cookstoves for sub-Saharan Africa, with an emphasis on human factors. Hands-on with stamping, TIG and MIG welding, CNC tooling, 3D printing and injection molding.</p></div>
     </div>
-    <h2 class="sub">Education</h2>
+    <h2 class="sub" id="education">Education</h2>
     <div class="xp">
       <div><span class="yr">2020 – 2022</span><span class="role">MS, Mechanical Engineering<br><span style="color:var(--dim);font-weight:400">University of Washington</span></span><p>GPA 3.92. Mechatronics research in collaborative autonomous vehicle navigation and object detection.</p></div>
       <div><span class="yr">2012 – 2015</span><span class="role">BEng, Mechanical Engineering<br><span style="color:var(--dim);font-weight:400">London South Bank University</span></span><p>First Class Honours. Thesis on the design and manufacture of a supercharger for a spark-ignition engine. Founded and managed the LSBU Racing Formula Student team.</p></div>
@@ -183,6 +199,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
     <h3>Avalanche educator and all-season mountain athlete</h3>
     <p class="lede" style="margin:0 0 32px">Time in the mountains and on the water, alongside the engineering.</p>
     <div class="xp">
+      <div><span class="yr">2026</span><span class="role">Wilderness First Responder (WFR)<br><span style="color:var(--dim);font-weight:400">Remote Medical Training</span></span><p>80-hour course in Bellingham, WA, with Basic CPR/AED. Certified September 2026, valid through September 2029.</p></div>
+      <div><span class="yr">2024</span><span class="role">Wilderness First Aid (WFA)<br><span style="color:var(--dim);font-weight:400">Base Medical</span></span><p>Wilderness Medicine for Wilderness First Aid, completed April 2024.</p></div>
       <div><span class="yr">Instruction</span><span class="role">Avalanche instructor<br><span style="color:var(--dim);font-weight:400">AIARE, volunteer</span></span><p>Volunteer instructor for AIARE avalanche education courses.</p></div>
       <div><span class="yr">Disciplines</span><span class="role">Mountain sports<br><span style="color:var(--dim);font-weight:400">Personal</span></span><p>Backcountry skiing, mountaineering, climbing and surfing.</p></div>
     </div>
@@ -242,6 +260,12 @@ row.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')
 show(0);
 document.getElementById('cards').innerHTML=projects.filter(p=>p.k!=='wood').map(p=>`<article class="card" id="card-${p.k}"><div class="art">${art[p.k].replace('viewBox="0 0 200 140"','viewBox="-20 0 240 135"')}</div><h3>${p.t}</h3><dl class="meta"><dt>Field</dt><dd>${p.f}</dd><dt>Year</dt><dd>${p.y}</dd></dl><p>${p.d}</p></article>`).join('');
 document.getElementById('shopart').innerHTML=art.wood.replace('stroke="currentColor"','stroke="#c8955a"').replace('viewBox="0 0 200 140"','viewBox="10 10 180 135"');
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+const setMenu=open=>{menu.hidden=!open;burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close site menu':'Open site menu')};
+burger.addEventListener('click',()=>{setMenu(menu.hidden);if(!menu.hidden)menu.querySelector('a').focus()});
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#menu,#burger'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);burger.focus()}});
 document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('f-topic').value=a.dataset.topic}));
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
