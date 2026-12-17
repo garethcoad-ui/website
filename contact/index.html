@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact, Gareth Coad</title>
+<meta name="description" content="Get in touch with Gareth Coad about engineering roles or woodworking commissions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="left">
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open site menu"><i></i><i></i><i></i></button>
+    <a class="me" href="../"><b>gareth coad</b><span>engineer</span></a>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <a href="../">Home</a><a href="../#about">About</a><a href="../#work">Work</a><a href="../#experience">Experience</a><a href="../#education">Education</a><a href="../woodshop/">Woodshop</a><a href="../backcountry/">Backcountry Resume</a><a href="../contact/" aria-current="page">Contact</a>
+  </div>
+  <div class="links"><a href="../#work">Work</a><a href="../#experience">Experience</a><a href="../woodshop/">Woodshop</a><a href="../backcountry/">Backcountry</a><a href="../contact/" aria-current="page">Contact</a></div>
+</nav>
+
+<main class="band page" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h1 class="h2">Contact</h1>
+      <p class="addr"><a href="mailto:garethcoad@gmail.com">garethcoad@gmail.com</a></p>
+      <p>Seattle, WA. Open to engineering roles and woodworking commissions.</p>
+      <p><a href="https://www.linkedin.com/in/garethcoad" target="_blank" rel="noopener">linkedin.com/in/garethcoad</a></p>
+    </div>
+    <form id="form" novalidate>
+      <label for="f-name">Name<input id="f-name" autocomplete="name"></label>
+      <label for="f-email">Email<input id="f-email" type="email" autocomplete="email"></label>
+      <label for="f-topic">About<select id="f-topic"><option>Engineering role</option><option>Woodworking commission</option><option>Something else</option></select></label>
+      <label for="f-msg">Message<textarea id="f-msg" rows="4"></textarea></label>
+      <div><button class="btn" type="submit">Send message</button></div>
+      <p id="sent" role="status"></p>
+    </form>
+  </div>
+</main>
+<footer><span>© 2026 Gareth Coad</span><span>Seattle, WA</span></footer>
+
+<script src="../site.js"></script>
+<script>
+{
+const topic=new URLSearchParams(location.search).get('topic');
+if(topic==='commission')document.getElementById('f-topic').value='Woodworking commission';
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const body=`${v('f-msg')}\n\n${v('f-name')}${v('f-email')?' <'+v('f-email')+'>':''}`;
+  location.href=`mailto:garethcoad@gmail.com?subject=${encodeURIComponent(v('f-topic')+(v('f-name')?' from '+v('f-name'):''))}&body=${encodeURIComponent(body)}`;
+  document.getElementById('sent').textContent='Your email app should open with the message ready to send.'});
+}
+</script>
+</body>
+</html>
