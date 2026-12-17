@@ -50,8 +50,11 @@ h3{font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.1;letter-spaci
 .intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
 .intro p.big{font-size:clamp(22px,2.6vw,34px);line-height:1.25;letter-spacing:-.015em;font-weight:300;margin:0;text-wrap:balance}
 .lede{margin:24px 0 0;color:rgba(255,255,255,.75);max-width:60ch}
-.skills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.skills li{border:1px solid var(--faint);padding:6px 12px;font-size:14px}
+.skilltable{width:100%;border-collapse:collapse;font-size:15px}
+.skilltable th,.skilltable td{text-align:left;vertical-align:top;padding:12px 0;border-bottom:1px solid var(--faint)}
+.skilltable tr:first-child th,.skilltable tr:first-child td{border-top:1px solid var(--faint)}
+.skilltable th{font-weight:400;color:var(--dim);width:9em;padding-right:16px}
+.skilltable td{line-height:1.7}
 .xp{border-top:1px solid var(--faint)}
 .xp>div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--faint)}
 .xp .yr{color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -78,6 +81,8 @@ h2.sub{margin-top:56px}
 .shop .btn{border-color:var(--oak);color:var(--oak)}
 .shop .btn:hover{background:var(--oak);color:#120d08}
 .bcgrid{margin-bottom:clamp(40px,6vw,80px)}
+.xp>div.todo{display:block}
+.xp>div.todo p{color:var(--dim)}
 .bcart{background:var(--tile)}
 .bcart svg{display:block;width:100%;aspect-ratio:4/3}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
