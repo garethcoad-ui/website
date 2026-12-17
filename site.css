@@ -1,0 +1,95 @@
+/* VOICE quiet, confident portfolio; the work speaks, text stays small
+   IDEA an engineer's drawing set laid out on a black light table
+   PICTURE a row of one-ink line drawings, one per project, floating on black
+   COLOUR black ground, white ink, dimmed white labels, warm oak accent only in the woodshop
+   TYPE Inter Tight throughout: 12px lowercase nav, large light wordmark
+   LAYOUT nav pinned to corners; thumbnails across the middle; project details bottom left, ticks bottom right; phone stacks */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:rgba(255,255,255,.5);--faint:rgba(255,255,255,.14);--tile:#0c0c0c;--oak:#c8955a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(48px,7vw,110px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(4vw,16px);font-size:13px;background:linear-gradient(#000 60%,transparent)}
+nav a{text-decoration:none}
+nav .left{display:flex;align-items:center;gap:14px}
+.burger{display:grid;gap:4px;align-content:center;width:32px;height:32px;margin:-6px 0 -6px -6px;padding:6px;background:none;border:0;cursor:pointer}
+.burger i{display:block;height:1.5px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.menu{position:absolute;top:100%;left:max(4vw,16px);display:grid;min-width:220px;padding:8px 0;background:#0c0c0c;border:1px solid var(--faint)}
+.menu[hidden]{display:none}
+.menu a{padding:10px 20px;font-size:15px}
+.menu a:hover,.menu a:focus-visible{background:#1a1a1a;outline:none}
+nav .me b{font-weight:800;letter-spacing:-.02em}
+nav .me span{color:var(--dim);margin-left:4px}
+nav .links{display:flex;gap:clamp(16px,6vw,96px);flex-wrap:wrap}
+nav .links a:hover,nav .links a:focus-visible{color:var(--dim)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.hero{position:relative;min-height:min(100svh,900px);display:grid;grid-template-rows:1fr auto 1fr;padding:64px max(4vw,16px) 24px}
+.word{align-self:end;text-align:center;font-weight:300;font-size:clamp(34px,7vw,88px);line-height:1.05;letter-spacing:-.02em;text-transform:uppercase;color:rgba(255,255,255,.88);margin:0 0 clamp(28px,5vh,56px)}
+.word span{color:var(--dim)}
+.row{display:flex;gap:clamp(14px,3vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;justify-content:safe center;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.thumb{flex:0 0 clamp(150px,17vw,220px);scroll-snap-align:center;background:var(--tile);border:0;padding:0;cursor:pointer;opacity:.55;transition:opacity .3s,transform .3s;color:var(--ink)}
+.thumb.on,.thumb:hover{opacity:1;transform:translateY(-4px)}
+.thumb svg{display:block;width:100%;aspect-ratio:10/7}
+.foot{align-self:end;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;font-size:13px}
+dl.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}
+dl.meta dt{color:var(--dim)}
+dl.meta dd{margin:0}
+.ticks{display:flex;gap:6px;align-items:flex-end;height:30px}
+.ticks i{width:1px;height:18px;background:var(--dim)}
+.ticks i.on{height:30px;background:var(--ink)}
+.sample{font-size:13px;color:var(--dim);margin:0 0 32px}
+h2,.h2{font-weight:400;font-size:13px;margin:0 0 28px;color:var(--dim)}
+h3{font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.intro p.big{font-size:clamp(22px,2.6vw,34px);line-height:1.25;letter-spacing:-.015em;font-weight:300;margin:0;text-wrap:balance}
+.lede{margin:24px 0 0;color:rgba(255,255,255,.75);max-width:60ch}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.skills li{border:1px solid var(--faint);padding:6px 12px;font-size:14px}
+.xp{border-top:1px solid var(--faint)}
+.xp>div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--faint)}
+.xp .yr{color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.xp .role{font-weight:600}
+.xp p{margin:0;color:rgba(255,255,255,.75)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--ink);color:#000}
+h2.sub{margin-top:56px}
+.also{margin:0;padding-left:18px;color:rgba(255,255,255,.75)}
+.also li{margin-bottom:6px}
+.cvbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px}
+.cvbar small{color:var(--dim);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.card .art{background:var(--tile);margin-bottom:16px}
+.card .art svg{display:block;width:100%;aspect-ratio:16/9}
+.card dl.meta{font-size:13px;margin-bottom:10px}
+.card p{margin:0;color:rgba(255,255,255,.75);max-width:60ch}
+.shop{background:#120d08;border-top:1px solid #2a1e12}
+.shop h2,.shop .h2{color:var(--oak)}
+.shopgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.shopart{background:#0a0704}
+.shopart svg{display:block;width:100%;aspect-ratio:4/3}
+.shop ul{padding-left:18px;margin:16px 0 24px;color:rgba(255,255,255,.8)}
+.shop .btn{border-color:var(--oak);color:var(--oak)}
+.shop .btn:hover{background:var(--oak);color:#120d08}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.contact .addr{font-size:clamp(22px,3vw,36px);font-weight:300;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere;margin:0 0 12px}
+.contact p{color:rgba(255,255,255,.75);margin:0 0 8px}
+form{display:grid;gap:14px}
+label{font-size:13px;color:var(--dim);display:grid;gap:6px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:#0c0c0c;border:1px solid var(--faint);padding:10px 12px;min-height:44px;border-radius:0}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
+#sent{font-size:14px;color:var(--dim);min-height:1.5em;margin:0}
+main{flex:1 0 auto}
+.page{padding-top:clamp(104px,12vw,160px)}
+nav .links a[aria-current="page"],.menu a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+main.shop{border-top:0}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim);padding:24px max(4vw,16px);border-top:1px solid var(--faint)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){.intro,.shopgrid,.contact{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.xp>div{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:600px){.hero{min-height:auto;grid-template-rows:auto auto auto;gap:28px;padding-top:96px}.row{justify-content:flex-start}.thumb{flex-basis:62vw}nav .links{display:none}.hero{padding-top:72px}}
