@@ -72,6 +72,9 @@ h2.sub{margin-top:56px}
 .card .art svg{display:block;width:100%;aspect-ratio:16/9}
 .card dl.meta{font-size:13px;margin-bottom:10px}
 .card p{margin:0;color:rgba(255,255,255,.75);max-width:60ch}
+.card p.ref{margin-top:12px;font-size:14px;line-height:2}
+.card p.ref a{color:var(--ink);text-underline-offset:4px}
+.card p.ref a:hover{color:var(--dim)}
 .shop{background:#120d08;border-top:1px solid #2a1e12}
 .shop h2,.shop .h2{color:var(--oak)}
 .shopgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}

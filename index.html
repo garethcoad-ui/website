@@ -100,7 +100,7 @@
 <script>
 {
 const projects=[
-{k:'robot',t:'Transfer Cartesian Cell',f:'Robotics, Amazon Robotics',r:'Mechanical Engineer',y:'2024 – 2026',d:'Die-cast structure and cable systems for a cartesian robot: cost reduction redesigns of high pressure die cast parts, and harnesses routed through the robot\'s moving axes.'},
+{k:'robot',t:'Sequoia: Transfer Cartesian Cell (TCC)',refs:[{label:'Featured in The New York Times',url:'https://www.nytimes.com/2025/10/21/technology/amazon-robotics-automation.html'},{label:'Featured on About Amazon',url:'https://www.aboutamazon.com/news/operations/amazon-robotics-robots-fulfillment-center'}],f:'Robotics, Amazon Robotics',r:'Mechanical Engineer',y:'2024 – 2026',d:'Die-cast structure and cable systems for a cartesian robot: cost reduction redesigns of high pressure die cast parts, and harnesses routed through the robot\'s moving axes.'},
 {k:'battery',t:'Pure Pontoon',f:'Electric boats, Pure Watercraft',r:'Mechanical Engineer III',y:'2022 – 2024',d:'An all-electric catamaran for the mass market. Owned integration of the battery cooling system, control modules and user features through four prototypes to production.'},
 {k:'auv',t:'3DX and OOT sensor systems',f:'Marine autonomy, Numurus',r:'Lead Mechanical Systems Engineer',y:'2017 – 2022',d:'Smart sensors for autonomous marine vehicles: pressure vessels and enclosures for PCB stacks, thermal analysis of electronic assemblies, and a Python point cloud test UI.'},
 {k:'sheet',t:'Backlit mirror assemblies',f:'Product design, Electric Mirror',r:'Mechanical Design Engineer',y:'2017 – 2019',d:'High-end custom backlit mirrors for hospitality clients, with assemblies optimized to reduce cost for mass production.'},
@@ -121,7 +121,7 @@ row.addEventListener('click',e=>{const b=e.target.closest('.thumb');if(!b)return
   document.getElementById('card-'+projects[i].k).scrollIntoView({behavior:'smooth',block:'start'})});
 row.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...row.querySelectorAll('.thumb')];let i=bs.indexOf(document.activeElement);if(i<0)return;i=Math.max(0,Math.min(bs.length-1,i+(e.key==='ArrowRight'?1:-1)));bs[i].focus();bs[i].scrollIntoView({inline:'center',block:'nearest'});e.preventDefault()});
 show(0);
-document.getElementById('cards').innerHTML=projects.filter(p=>p.k!=='wood'&&p.k!=='snowflake').map(p=>`<article class="card" id="card-${p.k}"><div class="art">${ART[p.k].replace('viewBox="0 0 200 140"','viewBox="-20 0 240 135"')}</div><h3>${p.t}</h3><dl class="meta"><dt>Field</dt><dd>${p.f}</dd><dt>Year</dt><dd>${p.y}</dd></dl><p>${p.d}</p></article>`).join('');
+document.getElementById('cards').innerHTML=projects.filter(p=>p.k!=='wood'&&p.k!=='snowflake').map(p=>`<article class="card" id="card-${p.k}"><div class="art">${ART[p.k].replace('viewBox="0 0 200 140"','viewBox="-20 0 240 135"')}</div><h3>${p.t}</h3><dl class="meta"><dt>Field</dt><dd>${p.f}</dd><dt>Year</dt><dd>${p.y}</dd></dl><p>${p.d}</p>${p.refs?`<p class="ref">${p.refs.map(r=>`<a href="${r.url}" target="_blank" rel="noopener">${r.label} <span aria-hidden="true">↗</span></a>`).join('<br>')}</p>`:''}</article>`).join('');
 }
 </script>
 </body>
