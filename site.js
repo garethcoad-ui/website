@@ -16,3 +16,14 @@ menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#menu,#burger'))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);burger.focus()}});
 }
+/* Fade blocks in as they scroll into view and out as they leave */
+{
+const sel='.band .wrap > :not(.xp):not(.grid):not(.intro), .band .xp > div, .band .grid > *, .band .intro > *';
+const els=[...document.querySelectorAll(sel)];
+if(els.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('fx');
+  els.forEach(el=>el.classList.add('reveal'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'-8% 0px -8% 0px'});
+  els.forEach(el=>io.observe(el));
+}
+}
